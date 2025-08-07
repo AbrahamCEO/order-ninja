@@ -1,0 +1,34 @@
+{
+  "name": "order-ninja-member-system",
+  "version": "1.0.0",
+  "description": "Restaurant member registration system with MySQL and REST API",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "restaurant",
+    "member",
+    "registration",
+    "api",
+    "mysql",
+    "nodejs"
+  ],
+  "author": "Order Ninja Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.0",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

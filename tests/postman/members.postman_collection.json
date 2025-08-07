@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "Order Ninja Member API",
+    "description": "API collection for testing the Order Ninja Member Registration System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "order-ninja-members-collection",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check if the API server is running properly"
+      },
+      "response": []
+    },
+    {
+      "name": "Register New Member",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"phone_number\": \"+1234567890\",\n  \"email_address\": \"john.doe@example.com\",\n  \"sms_opt_in\": true,\n  \"line_opt_in\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/members",
+          "host": ["{{base_url}}"],
+          "path": ["members"]
+        },
+        "description": "Register a new member with contact information and communication preferences"
+      },
+      "response": []
+    },
+    {
+      "name": "Register Member - SMS and LINE Opt-in",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Smith\",\n  \"phone_number\": \"+1987654321\",\n  \"email_address\": \"jane.smith@example.com\",\n  \"sms_opt_in\": true,\n  \"line_opt_in\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/members",
+          "host": ["{{base_url}}"],
+          "path": ["members"]
+        },
+        "description": "Register a member who opts into both SMS and LINE notifications"
+      },
+      "response": []
+    },
+    {
+      "name": "Register Member - No Opt-ins",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bob Wilson\",\n  \"phone_number\": \"+1555123456\",\n  \"email_address\": \"bob.wilson@example.com\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/members",
+          "host": ["{{base_url}}"],
+          "path": ["members"]
+        },
+        "description": "Register a member with default communication preferences (no opt-ins)"
+      },
+      "response": []
+    },
+    {
+      "name": "Look Up Member by Phone",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/members?phone=+1234567890",
+          "host": ["{{base_url}}"],
+          "path": ["members"],
+          "query": [
+            {
+              "key": "phone",
+              "value": "+1234567890",
+              "description": "Phone number to search for"
+            }
+          ]
+        },
+        "description": "Look up a member by their phone number"
+      },
+      "response": []
+    },
+    {
+      "name": "Look Up Member - Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/members?phone=+1999999999",
+          "host": ["{{base_url}}"],
+          "path": ["members"],
+          "query": [
+            {
+              "key": "phone",
+              "value": "+1999999999",
+              "description": "Phone number that doesn't exist"
+            }
+          ]
+        },
+        "description": "Test looking up a member that doesn't exist"
+      },
+      "response": []
+    },
+    {
+      "name": "Test Validation - Missing Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"phone_number\": \"invalid\",\n  \"email_address\": \"not-an-email\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/members",
+          "host": ["{{base_url}}"],
+          "path": ["members"]
+        },
+        "description": "Test validation with invalid data - should return 400 error"
+      },
+      "response": []
+    },
+    {
+      "name": "Test Duplicate Phone",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Different Person\",\n  \"phone_number\": \"+1234567890\",\n  \"email_address\": \"different@example.com\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/members",
+          "host": ["{{base_url}}"],
+          "path": ["members"]
+        },
+        "description": "Test registering with a phone number that already exists - should return 409 error"
+      },
+      "response": []
+    },
+    {
+      "name": "Test Invalid Phone Format",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/members?phone=invalid",
+          "host": ["{{base_url}}"],
+          "path": ["members"],
+          "query": [
+            {
+              "key": "phone",
+              "value": "invalid",
+              "description": "Invalid phone number format"
+            }
+          ]
+        },
+        "description": "Test looking up with invalid phone format - should return 400 error"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "description": "Base URL for the Order Ninja API"
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  }
+}
